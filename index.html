@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FF6B00" />
+<title>예약정산자료 | 땡큐캠핑 파트너센터</title>
+<meta name="description" content="땡큐캠핑 파트너센터 매출관리 — 연도별 예약정산자료와 월별 정산 상세 내역. 자라섬캠핑장 데모 데이터." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="assets/css/app.css?v=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF6B00'/%3E%3Cpath d='M12 44h40L32 16z' fill='%23fff'/%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+
+  <a class="brand" href="#/main" id="brandLink" data-demo="홈 대시보드">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M3 26h26L16 5z" fill="currentColor"/><path d="M16 14l5.4 12H10.6z" fill="#fff" opacity=".92"/></svg>
+    </span>
+    <span class="brand-txt">
+      <strong>파트너센터</strong>
+      <span class="brand-sub">PMS | 객실 · 예약 관리 시스템</span>
+    </span>
+  </a>
+
+  <nav class="topnav" aria-label="상단 메뉴">
+    <a class="topnav-item is-active" href="#/pms" aria-current="page">PMS</a>
+    <a class="topnav-item" href="#/preview" data-demo="예약화면보기">예약화면보기</a>
+    <a class="topnav-item" href="#/remote" data-demo="원격지원">원격지원</a>
+  </nav>
+
+  <div class="topbar-right">
+    <div class="pop-wrap">
+      <button class="camp-chip" id="campBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="campMenu">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="camp-name">자라섬캠핑장</span>
+        <span class="camp-seq">#1</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="pop camp-menu" id="campMenu" role="listbox" aria-label="업체 전환" hidden>
+        <p class="pop-title">업체 전환</p>
+        <button class="pop-item is-selected" role="option" aria-selected="true">
+          <span>자라섬캠핑장</span><span class="pop-meta">#1 · 현재</span>
+        </button>
+        <button class="pop-item" data-demo="다른 업체로 전환" role="option" aria-selected="false">
+          <span>업체 추가</span><span class="pop-meta">데모 범위 밖</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="icon-btn fav-btn" id="favBtn" aria-pressed="false" aria-label="현재 페이지를 즐겨찾기에 추가" title="즐겨찾기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+
+    <a class="icon-btn home-btn" href="#/main" aria-label="홈" data-demo="홈 대시보드">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </a>
+
+    <div class="pop-wrap">
+      <button class="user-btn" id="userBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu">
+        <span class="avatar" aria-hidden="true">김</span>
+        <span class="user-name">김지은</span>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <div class="pop user-menu" id="userMenu" role="menu" hidden>
+        <div class="user-head">
+          <strong>김지은</strong>
+          <span>자라섬캠핑장 · 캠핑장 관리자</span>
+        </div>
+        <button class="pop-item" role="menuitem" data-demo="권한관리">권한관리</button>
+        <button class="pop-item" role="menuitem" data-demo="휴대폰번호수정">휴대폰번호수정</button>
+        <button class="pop-item pop-item--danger" role="menuitem" data-demo="로그아웃">로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="app-body">
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+    <div class="side-head">
+      <span class="side-camp">자라섬캠핑장</span>
+      <span class="side-badge">캠핑장 관리자</span>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <p class="side-foot-note"><strong>예약정산자료</strong> 리뉴얼 시안<br />데모 데이터로 동작합니다.</p>
+      <span class="side-ver">Partner Center · v2026.12</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="#/main" data-demo="홈 대시보드">홈</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <a href="#/sales" data-demo="매출관리 첫 화면">매출관리</a>
+      <span class="crumb-sep" aria-hidden="true">›</span>
+      <span class="crumb-cur" aria-current="page">예약정산자료</span>
+    </nav>
+
+    <div id="view"></div>
+
+    <footer class="page-foot">
+      <span>땡큐캠핑 파트너센터 · 매출관리</span>
+      <span>표시된 금액은 데모 데이터이며 실제 정산 DB와 연결되지 않습니다.</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<div class="sheet-root" id="sheetRoot"></div>
+
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/detail.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
